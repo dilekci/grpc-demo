@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package banking;
+
+// Important: module name + generated folder path
+option go_package = "dilekci/grpc/go/payment-service/pb";
+
+enum PaymentMethod {
+  CREDIT_CARD = 0;
+  BANK_TRANSFER = 1;
+  DIGITAL_WALLET = 2;
+}
+
+message PaymentRequest {
+  string customer_id = 1;
+  double amount = 2;
+  string currency = 3;
+  PaymentMethod method = 4;
+}
+
+message PaymentResponse {
+  string transaction_id = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+service BankingService {
+  rpc ProcessPayment (PaymentRequest) returns (PaymentResponse);
+}

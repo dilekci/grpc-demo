@@ -1,0 +1,22 @@
+services:
+  banking-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: banking
+    working_dir: /app
+    ports:
+      - "50051:50051"
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: payment
+    environment:
+      - BANKING_ADDR=banking-server:50051
+    working_dir: /app
+    ports:
+      - "50052:50052"
+    depends_on:
+      - banking-server

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package payment;
+
+// Important: module name + generated folder path
+option go_package = "dilekci/grpc/go/payment-service/pb";
+
+import "banking.proto";
+
+service PaymentService {
+  rpc CreatePayment (banking.PaymentRequest) returns (banking.PaymentResponse);
+}
